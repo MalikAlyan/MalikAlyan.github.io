@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a1e30;
+    --bg-deep:#081726;
+    --bg-panel:#0f2842;
+    --bg-panel-2:#123054;
+    --grid-line: rgba(201,138,75,0.07);
+    --copper:#c98a4b;
+    --copper-bright:#e6ab6d;
+    --text:#eee8d9;
+    --text-dim:#8fa7bd;
+    --text-faint:#5d7185;
+    --border: rgba(201,138,75,0.22);
+    --border-soft: rgba(143,167,189,0.14);
+    --good:#7fb99a;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif; margin:0; letter-spacing:-0.01em;}
+  a{color:inherit;}
+  ::selection{background:var(--copper); color:var(--bg-deep);}
+  :focus-visible{outline:2px solid var(--copper-bright); outline-offset:3px;}
+
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--copper);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--copper);
+    display:inline-block;
+  }
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 32px;}
+
+  /* NAV */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(8,23,38,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .brand{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.05rem; text-decoration:none; display:flex; align-items:center; gap:8px;}
+  .brand .dot{width:8px; height:8px; border-radius:50%; background:var(--copper-bright); box-shadow:0 0 8px var(--copper-bright);}
+  .navlinks{display:flex; gap:32px; list-style:none; margin:0; padding:0;}
+  .navlinks a{
+    text-decoration:none; color:var(--text-dim); font-size:0.88rem;
+    font-family:'IBM Plex Mono', monospace;
+    transition:color .2s;
+    position:relative;
+  }
+  .navlinks a:hover{color:var(--copper-bright);}
+  .navlinks .num{color:var(--text-faint); margin-right:6px;}
+  .navtoggle{display:none;}
+
+  @media (max-width:760px){
+    .navlinks{
+      position:fixed; top:64px; left:0; right:0;
+      flex-direction:column; gap:0;
+      background:var(--bg-deep);
+      border-bottom:1px solid var(--border-soft);
+      max-height:0; overflow:hidden;
+      transition:max-height .3s ease;
+    }
+    .navlinks.open{max-height:320px;}
+    .navlinks li{border-top:1px solid var(--border-soft);}
+    .navlinks a{display:block; padding:16px 32px;}
+    .navtoggle{
+      display:block; background:none; border:1px solid var(--border);
+      color:var(--text); width:38px; height:34px; border-radius:4px; cursor:pointer;
+    }
+  }
+
+  section{padding:120px 0; position:relative;}
+  section#about{padding-top:80px;}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    display:flex; align-items:center;
+    padding-top:64px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center;}
+  @media (max-width:860px){ .hero .wrap{grid-template-columns:1fr;} .hero-visual{order:-1; margin:0 auto;} }
+
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 4.2rem);
+    font-weight:700;
+    line-height:1.04;
+  }
+  .hero h1 .accent{color:var(--copper-bright);}
+  .hero p.lede{
+    color:var(--text-dim);
+    font-size:1.08rem;
+    max-width:44ch;
+    margin:24px 0 34px;
+  }
+  .btn-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+    padding:13px 22px;
+    border-radius:3px;
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:9px;
+    transition:all .2s;
+    border:1px solid transparent;
+  }
+  .btn-primary{background:var(--copper); color:var(--bg-deep); font-weight:500;}
+  .btn-primary:hover{background:var(--copper-bright); transform:translateY(-1px);}
+  .btn-ghost{border:1px solid var(--border); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--copper); color:var(--copper-bright);}
+
+  /* SUDOKU SIGNATURE GRID */
+  .hero-visual{width:100%; max-width:340px; margin-left:auto;}
+  .grid-card{
+    background:var(--bg-panel);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:20px;
+  }
+  .grid-card .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    color:var(--text-faint);
+    display:flex; justify-content:space-between;
+    margin-bottom:12px;
+  }
+  .grid-card .label .live{color:var(--good);}
+  .grid-card .live::before{content:"● "; }
+  #sudoku{display:grid; grid-template-columns:repeat(9,1fr); gap:2px; background:var(--border-soft); border:1px solid var(--border-soft); aspect-ratio:1;}
+  .cell{
+    background:var(--bg-panel-2);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:clamp(9px,1.6vw,13px);
+    color:var(--copper-bright);
+    opacity:0;
+    transition:opacity .25s, background .25s;
+  }
+  .cell.box-shade{background:#0c2136;}
+  .cell.filled{opacity:1;}
+  .cell.solving{background:rgba(201,138,75,0.28);}
+  .grid-card .caption{
+    font-size:0.72rem; color:var(--text-faint); margin-top:12px; font-family:'IBM Plex Mono',monospace;
+  }
+
+  /* SECTION HEADERS */
+  .sec-head{margin-bottom:52px; max-width:640px;}
+  .sec-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem);}
+  .sec-head p{color:var(--text-dim); margin-top:14px; font-size:1rem;}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:56px;}
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{color:var(--text-dim); margin:0 0 16px;}
+  .fact-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--border-soft);}
+  .fact-list li{
+    display:flex; justify-content:space-between; gap:16px;
+    padding:14px 0; border-bottom:1px solid var(--border-soft);
+    font-size:0.92rem;
+  }
+  .fact-list .k{color:var(--text-faint); font-family:'IBM Plex Mono', monospace; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em;}
+  .fact-list .v{text-align:right; color:var(--text);}
+
+  /* SKILLS */
+  .skill-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border-soft); border:1px solid var(--border-soft);}
+  @media (max-width:760px){.skill-grid{grid-template-columns:1fr;}}
+  .skill-block{background:var(--bg-panel); padding:32px;}
+  .skill-block h3{font-size:1rem; font-family:'IBM Plex Mono', monospace; color:var(--copper-bright); margin-bottom:18px; text-transform:uppercase; letter-spacing:0.05em; font-weight:500;}
+  .chip-set{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem;
+    padding:6px 12px; border:1px solid var(--border-soft); border-radius:20px;
+    color:var(--text-dim);
+  }
+
+  /* PROJECTS */
+  .proj-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
+  @media (max-width:760px){.proj-grid{grid-template-columns:1fr;}}
+  .proj-card{
+    background:var(--bg-panel);
+    border:1px solid var(--border-soft);
+    border-radius:6px;
+    padding:28px;
+    display:flex; flex-direction:column;
+    transition:border-color .25s, transform .25s;
+  }
+  .proj-card:hover{border-color:var(--copper); transform:translateY(-3px);}
+  .proj-top{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:10px;}
+  .proj-card h3{font-size:1.12rem;}
+  .proj-tag{font-family:'IBM Plex Mono', monospace; font-size:0.68rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.05em; white-space:nowrap; margin-top:5px;}
+  .proj-card p{color:var(--text-dim); font-size:0.92rem; margin:0 0 18px; flex:1;}
+  .proj-stack{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;}
+  .proj-stack span{font-family:'IBM Plex Mono', monospace; font-size:0.7rem; color:var(--copper-bright); background:rgba(201,138,75,0.1); padding:3px 9px; border-radius:3px;}
+  .proj-link{
+    font-family:'IBM Plex Mono', monospace; font-size:0.8rem; text-decoration:none;
+    color:var(--text); display:inline-flex; align-items:center; gap:6px; align-self:flex-start;
+    border-bottom:1px solid var(--border);
+    padding-bottom:2px;
+    transition:color .2s, border-color .2s;
+  }
+  .proj-link:hover{color:var(--copper-bright); border-color:var(--copper-bright);}
+  .proj-link svg{width:13px; height:13px;}
+
+  .more-projects{
+    margin-top:24px; border:1px dashed var(--border-soft); border-radius:6px; padding:24px 28px;
+  }
+  .more-projects h4{font-family:'IBM Plex Mono', monospace; font-size:0.82rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:12px; font-weight:500;}
+  .more-projects ul{margin:0; padding-left:18px; color:var(--text-dim); font-size:0.9rem;}
+  .more-projects li{margin-bottom:6px;}
+
+  /* EDUCATION */
+  .edu-card{
+    background:var(--bg-panel); border:1px solid var(--border-soft); border-radius:6px;
+    padding:32px; display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap;
+  }
+  .edu-card .deg{font-size:1.2rem; font-family:'Space Grotesk', sans-serif; font-weight:600;}
+  .edu-card .school{color:var(--copper-bright); font-family:'IBM Plex Mono', monospace; font-size:0.85rem; margin-top:6px;}
+  .edu-card .years{font-family:'IBM Plex Mono', monospace; color:var(--text-faint); font-size:0.85rem; white-space:nowrap;}
+  .course-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px;}
+  .course-tags span{font-size:0.76rem; font-family:'IBM Plex Mono', monospace; color:var(--text-dim); border:1px solid var(--border-soft); padding:5px 11px; border-radius:20px;}
+
+  /* CONTACT */
+  #contact{padding-bottom:100px;}
+  .contact-panel{
+    background:var(--bg-panel);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:56px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .contact-panel h2{font-size:clamp(1.8rem,4vw,2.6rem); margin-bottom:16px;}
+  .contact-panel p{color:var(--text-dim); max-width:46ch; margin:0 auto 32px;}
+  .contact-links{display:flex; justify-content:center; gap:16px; flex-wrap:wrap;}
+  .contact-links a{
+    display:flex; align-items:center; gap:9px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.85rem;
+    padding:12px 20px; border:1px solid var(--border-soft); border-radius:4px;
+    text-decoration:none; color:var(--text); transition:all .2s;
+  }
+  .contact-links a:hover{border-color:var(--copper); color:var(--copper-bright); transform:translateY(-2px);}
+  .contact-links svg{width:16px; height:16px;}
+
+  footer{
+    border-top:1px solid var(--border-soft);
+    padding:32px 0; text-align:center;
+    color:var(--text-faint); font-family:'IBM Plex Mono', monospace; font-size:0.78rem;
+  }
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand"><span class="dot"></span>Alyan Riaz</a>
+    <button class="navtoggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    <ul class="navlinks" id="navLinks">
+      <li><a href="#about"><span class="num">01</span>About</a></li>
+      <li><a href="#skills"><span class="num">02</span>Skills</a></li>
+      <li><a href="#projects"><span class="num">03</span>Projects</a></li>
+      <li><a href="#education"><span class="num">04</span>Education</a></li>
+      <li><a href="#contact"><span class="num">05</span>Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">FAST-NUCES · Computer Science · Class of 2028</div>
+      <h1>Alyan Riaz — <span class="accent">reasoning things out</span>, one layer of the stack at a time.</h1>
+      <p class="lede">Computer Science student working across circuits, constraint-solving algorithms, and full-stack web apps. I like problems where the correct answer has to be proven, not guessed — from 8086 registers to Sudoku grids to production auth flows.</p>
+      <div class="btn-row">
+        <a href="#projects" class="btn btn-primary">View projects</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="grid-card">
+        <div class="label"><span>constraint_solver.py</span><span class="live">solving</span></div>
+        <div id="sudoku"></div>
+        <div class="caption">// backtracking + AC-3 propagation</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">01 · About</div>
+    <div class="about-grid reveal">
+      <div>
+        <p>I'm a Computer Science undergraduate at FAST National University of Computer and Emerging Sciences (NUCES), currently in my sophomore year. My coursework spans the full stack of a computer system — from digital logic and computer organization up through operating systems, databases, and artificial intelligence — and I like moving between those layers rather than staying in one.</p>
+        <p>That shows up in what I build: a hardware fire-detection circuit for a Digital Logic Design course, a Sudoku solver that reasons about constraints instead of brute-forcing answers, and full-stack web applications with real authentication and data persistence. I'm currently sharpening my web development skills and looking for internship opportunities in software development, AI/ML, and systems programming.</p>
+      </div>
+      <ul class="fact-list">
+        <li><span class="k">Location</span><span class="v">Multan, Pakistan</span></li>
+        <li><span class="k">University</span><span class="v">FAST NUCES</span></li>
+        <li><span class="k">Program</span><span class="v">BS Computer Science, 2024–2028</span></li>
+        <li><span class="k">Focus</span><span class="v">Full-Stack Dev · AI · Systems</span></li>
+        <li><span class="k">Languages</span><span class="v">English, Urdu</span></li>
+        <li><span class="k">Status</span><span class="v">Open to internships</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">02 · Skills</div>
+    <div class="sec-head reveal">
+      <h2>What I build with</h2>
+      <p>A working toolkit across languages, systems, and the tools that connect them.</p>
+    </div>
+    <div class="skill-grid reveal">
+      <div class="skill-block">
+        <h3>Languages</h3>
+        <div class="chip-set">
+          <span class="chip">C++</span><span class="chip">Python</span><span class="chip">C</span>
+          <span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">HTML / CSS</span>
+          <span class="chip">SQL</span><span class="chip">8086 Assembly</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <h3>Tools &amp; Platforms</h3>
+        <div class="chip-set">
+          <span class="chip">Git &amp; GitHub</span><span class="chip">Node.js / Express</span>
+          <span class="chip">React</span><span class="chip">Arduino IDE</span>
+          <span class="chip">Linux / CLI</span><span class="chip">VS Code</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <h3>Also Explored</h3>
+        <div class="chip-set">
+          <span class="chip">UI/UX Fundamentals</span><span class="chip">Graphic Design</span>
+          <span class="chip">Video Editing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">03 · Projects</div>
+    <div class="sec-head reveal">
+      <h2>Selected work</h2>
+      <p>Course projects and self-directed builds, spanning hardware, AI, and full-stack web development.</p>
+    </div>
+
+    <div class="proj-grid reveal">
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <h3>Sole Studio</h3>
+          <span class="proj-tag">Full-Stack</span>
+        </div>
+        <p>A full-stack sneaker marketplace with product browsing, JWT-based authentication, and a REST API backing the storefront end to end.</p>
+        <div class="proj-stack"><span>React</span><span>Express</span><span>JWT Auth</span></div>
+        <a class="proj-link" href="https://github.com/MalikAlyan/sole-studio-ecommerce" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.73 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .3.21.66.79.55A10.51 10.51 0 0 0 23.5 12c0-6.27-5.23-11.5-11.5-11.5z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <h3>ForgeBoard</h3>
+          <span class="proj-tag">Full-Stack · MERN</span>
+        </div>
+        <p>A Kanban-style project manager with multi-tier permissions for admins and members, server-persisted card ordering, and threaded task comments.</p>
+        <div class="proj-stack"><span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span></div>
+        <a class="proj-link" href="https://github.com/MalikAlyan/forgeboard-mern-kanban" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.73 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .3.21.66.79.55A10.51 10.51 0 0 0 23.5 12c0-6.27-5.23-11.5-11.5-11.5z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <h3>Wumpus Logic Agent</h3>
+          <span class="proj-tag">AI</span>
+        </div>
+        <p>A web-based dynamic pathfinding agent that navigates the classic Wumpus World using propositional logic to infer safe moves from partial information.</p>
+        <div class="proj-stack"><span>JavaScript</span><span>Propositional Logic</span></div>
+        <a class="proj-link" href="https://github.com/MalikAlyan/wumpus-logic-agent" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.73 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .3.21.66.79.55A10.51 10.51 0 0 0 23.5 12c0-6.27-5.23-11.5-11.5-11.5z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <h3>Sudoku CSP Solver</h3>
+          <span class="proj-tag">AI</span>
+        </div>
+        <p>A Python Sudoku solver built on constraint satisfaction — backtracking search with AC-3 arc-consistency propagation — with a terminal interface for step-by-step visualization.</p>
+        <div class="proj-stack"><span>Python</span><span>Backtracking</span><span>AC-3</span></div>
+        <a class="proj-link" href="https://github.com/MalikAlyan/Sudoku-CSP-Solver" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.73 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .3.21.66.79.55A10.51 10.51 0 0 0 23.5 12c0-6.27-5.23-11.5-11.5-11.5z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <h3>8086 Discrete Structures Analyzer</h3>
+          <span class="proj-tag">Assembly</span>
+        </div>
+        <p>Set theory, logical operators, and propositional logic implemented in 8086 Assembly using register-level bit manipulation — bridging Discrete Structures and Computer Organization coursework.</p>
+        <div class="proj-stack"><span>8086 Assembly</span><span>Discrete Math</span></div>
+        <a class="proj-link" href="https://github.com/MalikAlyan/8086-Discrete-Structures-Analyzer" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.73 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .3.21.66.79.55A10.51 10.51 0 0 0 23.5 12c0-6.27-5.23-11.5-11.5-11.5z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <h3>Fire &amp; Smoke Alarm System</h3>
+          <span class="proj-tag">Hardware · DLD</span>
+        </div>
+        <p>A real-time detection system built with Arduino, MQ-2 smoke sensors, and IR flame sensors, using combinational logic to trigger buzzer and LED alerts on threshold breach.</p>
+        <div class="proj-stack"><span>Arduino</span><span>Combinational Logic</span><span>Sensors</span></div>
+        <span class="proj-link" style="border-color:transparent; opacity:.7; cursor:default;">Hardware build — no repo</span>
+      </div>
+
+    </div>
+
+    <div class="more-projects reveal">
+      <h4>Also built</h4>
+      <ul>
+        <li><strong>Banking Management System</strong> — console-based C++ app using linked lists, stacks, and queues for account management and transaction processing, with full OOP design (inheritance, polymorphism, encapsulation).</li>
+        <li><strong>Academic Project Portfolio</strong> — sorting algorithms and file I/O in C++, a multi-class OOP simulation with design patterns, and a C-based OS scheduler implementing FCFS, SJF, and Round Robin with semaphore synchronization.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="eyebrow">04 · Education</div>
+    <div class="sec-head reveal">
+      <h2>Academic background</h2>
+    </div>
+    <div class="edu-card reveal">
+      <div>
+        <div class="deg">Bachelor of Science in Computer Science</div>
+        <div class="school">FAST National University of Computer and Emerging Sciences (NUCES)</div>
+        <div class="course-tags">
+          <span>Programming Fundamentals</span><span>OOP</span><span>Data Structures &amp; Algorithms</span>
+          <span>Database Systems</span><span>Digital Logic Design</span><span>Computer Org. &amp; Assembly</span>
+          <span>Operating Systems</span><span>Software Design &amp; Analysis</span><span>Artificial Intelligence</span>
+          <span>Discrete Structures</span>
+        </div>
+      </div>
+      <div class="years">2024 — 2028</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-panel reveal">
+      <div class="eyebrow" style="justify-content:center;">05 · Contact</div>
+      <h2>Let's build something.</h2>
+      <p>Open to internship opportunities in software development, AI/ML, and systems programming. Reach out — I reply quickly.</p>
+      <div class="contact-links">
+        <a href="mailto:alyanriaz243@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h18v14H3z"/><path d="M3 6l9 7 9-7"/></svg>
+          alyanriaz243@gmail.com
+        </a>
+        <a href="tel:+923130899102">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 2 2.3z"/></svg>
+          0313-0899102
+        </a>
+        <a href="https://www.linkedin.com/in/alyan-riaz-35874b390/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/MalikAlyan" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.73 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .3.21.66.79.55A10.51 10.51 0 0 0 23.5 12c0-6.27-5.23-11.5-11.5-11.5z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Designed &amp; built by Alyan Riaz · © 2026</div>
+</footer>
+
+<script>
+  // mobile nav
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  reveals.forEach(el => io.observe(el));
+
+  // Sudoku solving animation signature element
+  const puzzle = [
+    [5,3,0, 0,7,0, 0,0,0],
+    [6,0,0, 1,9,5, 0,0,0],
+    [0,9,8, 0,0,0, 0,6,0],
+    [8,0,0, 0,6,0, 0,0,3],
+    [4,0,0, 8,0,3, 0,0,1],
+    [7,0,0, 0,2,0, 0,0,6],
+    [0,6,0, 0,0,0, 2,8,0],
+    [0,0,0, 4,1,9, 0,0,5],
+    [0,0,0, 0,8,0, 0,7,9]
+  ];
+  const solved = [
+    [5,3,4, 6,7,8, 9,1,2],
+    [6,7,2, 1,9,5, 3,4,8],
+    [1,9,8, 3,4,2, 5,6,7],
+    [8,5,9, 7,6,1, 4,2,3],
+    [4,2,6, 8,5,3, 7,9,1],
+    [7,1,3, 9,2,4, 8,5,6],
+    [9,6,1, 5,3,7, 2,8,4],
+    [2,8,7, 4,1,9, 6,3,5],
+    [3,4,5, 2,8,6, 1,7,9]
+  ];
+  const board = document.getElementById('sudoku');
+  const cells = [];
+  for(let r=0;r<9;r++){
+    for(let c=0;c<9;c++){
+      const div = document.createElement('div');
+      const boxId = Math.floor(r/3)*3 + Math.floor(c/3);
+      div.className = 'cell' + (boxId % 2 === 1 ? ' box-shade' : '');
+      if(puzzle[r][c] !== 0){
+        div.textContent = puzzle[r][c];
+        div.classList.add('filled');
+      }
+      board.appendChild(div);
+      cells.push(div);
+    }
+  }
+  const emptyIdx = [];
+  for(let r=0;r<9;r++) for(let c=0;c<9;c++) if(puzzle[r][c]===0) emptyIdx.push(r*9+c);
+
+  let step = 0;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function tick(){
+    if(step < emptyIdx.length){
+      const idx = emptyIdx[step];
+      const r = Math.floor(idx/9), c = idx%9;
+      const cell = cells[idx];
+      cell.classList.add('solving');
+      setTimeout(()=>{
+        cell.textContent = solved[r][c];
+        cell.classList.add('filled');
+        cell.classList.remove('solving');
+      }, 140);
+      step++;
+      setTimeout(tick, 220);
+    } else {
+      setTimeout(resetBoard, 2600);
+    }
+  }
+  function resetBoard(){
+    emptyIdx.forEach(idx=>{
+      cells[idx].textContent = '';
+      cells[idx].classList.remove('filled');
+    });
+    step = 0;
+    setTimeout(tick, 900);
+  }
+  if(!prefersReduced){
+    setTimeout(tick, 900);
+  } else {
+    emptyIdx.forEach(idx=>{
+      const r = Math.floor(idx/9), c = idx%9;
+      cells[idx].textContent = solved[r][c];
+      cells[idx].classList.add('filled');
+    });
+  }
+</script>
+
+</body>
+</html>
