@@ -111,12 +111,13 @@ h2{font:800 clamp(34px,4.4vw,52px)/1.02 var(--display);letter-spacing:-.03em}
 .tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}
 .tags span{font-size:13px;font-weight:500;padding:5px 11px;border-radius:7px;background:var(--white);border:1px solid var(--line)}
 .links{display:flex;gap:10px;flex-wrap:wrap}
+.demo{margin-top:12px;font-size:14px;color:var(--slate)}
 
 /* mini mock screens */
 .shot{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 24px 50px -32px rgba(21,32,58,.45)}
 .bar{display:flex;align-items:center;gap:6px;padding:11px 14px;border-bottom:1px solid var(--line);background:#F7F9FC}
 .bar i{width:10px;height:10px;border-radius:50%;background:#D5DBE5}
-.bar span{margin-left:10px;font:400 12px var(--mono);color:var(--slate);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:3px 10px;flex:1;max-width:240px}
+.bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:10px;font:400 12px var(--mono);color:var(--slate);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:3px 10px;flex:1;max-width:280px}
 .screen{padding:18px;min-height:280px}
 /* kanban */
 .kb{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;background:#F1F4FA;background-image:linear-gradient(#E3E8F2 1px,transparent 1px),linear-gradient(90deg,#E3E8F2 1px,transparent 1px);background-size:16px 16px;padding:12px;border-radius:10px}
@@ -298,7 +299,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <a href="mailto:alyanriaz243@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
       </div>
       <div class="facts">
-        <div><b>3</b><span>web apps built end to end</span></div>
+        <div><b>3</b><span>live web apps you can try</span></div>
         <div><b>MERN</b><span>my main stack</span></div>
         <div><b>3 tiers</b><span>of role-based access in ForgeBoard</span></div>
       </div>
@@ -325,12 +326,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap">
     <div class="sec-head">
       <h2>Selected projects</h2>
-      <p>Complete web apps with real authentication, protected routes and persisted data, not tutorial clones.</p>
+      <p>Complete web apps with real authentication, protected routes and persisted data. All three are live, so try them.</p>
     </div>
 
     <article class="proj reveal">
       <div class="shot-wrap"><div class="shot" aria-hidden="true">
-        <div class="bar"><i></i><i></i><i></i><span>forgeboard / board</span></div>
+        <div class="bar"><i></i><i></i><i></i><span>forgeboard-mern-kanban.vercel.app</span></div>
         <div class="screen">
           <div class="kb">
             <div class="col"><p>Todo</p><div class="card" style="--c:#D64545"><i></i><i></i></div><div class="card"><i></i><i></i></div><div class="card" style="--c:#F2A93B"><i></i><i></i></div></div>
@@ -342,7 +343,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       </div></div>
       <div>
         <h3>ForgeBoard</h3>
-        <p class="kind">MERN project manager</p>
+        <p class="kind">MERN project manager, live on Vercel</p>
         <p class="desc">A Trello-style Kanban workspace for teams. Organisations hold projects, projects hold tasks, and every task carries its own comment thread.</p>
         <ul class="feat">
           <li>Drag-and-drop board where card order is saved to the server, so it survives a reload</li>
@@ -351,13 +352,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
           <li>Search and filter the board by text, priority or assignee</li>
         </ul>
         <div class="tags"><span>React 18</span><span>Vite</span><span>Node.js</span><span>Express</span><span>JWT</span><span>bcrypt</span><span>@hello-pangea/dnd</span></div>
-        <div class="links"><a class="btn solid small" href="https://github.com/MalikAlyan/forgeboard-mern-kanban" target="_blank" rel="noopener">View code on GitHub</a></div>
+        <div class="links"><a class="btn solid small" href="https://forgeboard-mern-kanban.vercel.app" target="_blank" rel="noopener">Open live demo</a>
+          <a class="btn ghost small" href="https://github.com/MalikAlyan/forgeboard-mern-kanban" target="_blank" rel="noopener">View code</a></div>
+        <p class="demo">Demo login: admin@forgeboard.dev / Admin123!</p>
       </div>
     </article>
 
     <article class="proj flip reveal">
       <div class="shot-wrap"><div class="shot" aria-hidden="true">
-        <div class="bar"><i></i><i></i><i></i><span>solestudio / shop</span></div>
+        <div class="bar"><i></i><i></i><i></i><span>sole-studio-ecommerce.vercel.app</span></div>
         <div class="screen">
           <div class="store-top"><i></i><i></i><i></i></div>
           <div class="grid3">
@@ -372,7 +375,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       </div></div>
       <div>
         <h3>Sole Studio</h3>
-        <p class="kind">Full-stack e-commerce store</p>
+        <p class="kind">Full-stack e-commerce store, live on Vercel</p>
         <p class="desc">A sneaker marketplace with the full buying flow, from browsing the catalogue to checkout and order history, plus a separate admin side for running the store.</p>
         <ul class="feat">
           <li>Catalogue with search, brand and category filters, sorting and pagination</li>
@@ -381,13 +384,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
           <li>Custom SVG product art, keyboard accessible and responsive</li>
         </ul>
         <div class="tags"><span>React 18</span><span>React Router</span><span>Tailwind CSS</span><span>Axios</span><span>Express</span><span>REST API</span><span>JWT</span></div>
-        <div class="links"><a class="btn solid small" href="https://github.com/MalikAlyan/sole-studio-ecommerce" target="_blank" rel="noopener">View code on GitHub</a></div>
+        <div class="links"><a class="btn solid small" href="https://sole-studio-ecommerce.vercel.app" target="_blank" rel="noopener">Open live demo</a>
+          <a class="btn ghost small" href="https://github.com/MalikAlyan/sole-studio-ecommerce" target="_blank" rel="noopener">View code</a></div>
+        <p class="demo">Demo admin login: demo@solestudio.dev / Demo123!</p>
       </div>
     </article>
 
     <article class="proj reveal">
       <div class="shot-wrap"><div class="shot" aria-hidden="true">
-        <div class="bar"><i></i><i></i><i></i><span>wumpus-logic-agent.vercel.app</span></div>
+        <div class="bar"><i></i><i></i><i></i><span>wumpus-logic-agent-sigma.vercel.app</span></div>
         <div class="screen" style="display:grid;align-content:center">
           <div class="wg">
             <i class="s"></i><i class="s"></i><i class="s"></i><i></i><i></i><i></i>
