@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alyan Riaz | Software Developer</title>
-<meta name="description" content="Alyan Riaz is a software developer and CS undergraduate at FAST-NUCES who engineers full-stack applications with React, Node.js, Express and PostgreSQL.">
-<meta property="og:title" content="Alyan Riaz | Software Developer">
-<meta property="og:description" content="Full-stack applications engineered end to end: React interfaces, Express APIs, PostgreSQL data models, automated tests and live deployments.">
+<title>Alyan Riaz | Software Engineer</title>
+<meta name="description" content="Alyan Riaz is a software engineer and CS undergraduate at FAST-NUCES building full-stack web platforms and systems software in JavaScript, C++, Python and x86 Assembly.">
+<meta property="og:title" content="Alyan Riaz | Software Engineer">
+<meta property="og:description" content="Software engineered end to end, from x86 Assembly and C++ systems to React, Express and PostgreSQL web platforms.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alyanriaz.vercel.app">
 <meta property="og:image" content="https://alyanriaz.vercel.app/assets/og.jpg">
@@ -71,7 +71,7 @@ main,header,footer{position:relative;z-index:2}
 #stage canvas{display:block;width:100%!important;height:100%!important}
 .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,rgba(6,7,9,.85) 30%,rgba(6,7,9,0) 62%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
 .hero .wrap{position:relative;z-index:1;width:100%}
-.hero-copy{max-width:600px}
+.hero-copy{max-width:560px}
 .status{display:inline-flex;align-items:center;gap:10px;padding:7px 15px 7px 12px;border:1px solid var(--line2);border-radius:999px;background:rgba(14,17,22,.7);font-size:14px;color:var(--muted);margin-bottom:28px}
 .status b{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(62,224,176,.16),0 0 14px var(--mint);animation:pulse 2.4s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(62,224,176,0),0 0 14px var(--mint)}}
@@ -191,17 +191,44 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 
+
+/* systems section */
+.sys-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.sys{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,var(--panel),var(--bg2));overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease-out,border-color .25s}
+.sys:hover{border-color:var(--line2)}
+.term{margin:16px 16px 0;border:1px solid var(--line);border-radius:12px;background:#07090c;overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);background:#0b0e13}
+.term-bar i{width:9px;height:9px;border-radius:50%;background:#2a313c}
+.term-bar span{margin-left:8px;font:12px var(--mono);color:var(--muted);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term-btn{font:500 12px var(--mono);color:var(--cyan);background:var(--cyan-soft);border:1px solid rgba(79,209,255,.3);border-radius:6px;padding:3px 9px;cursor:pointer}
+.term-btn:hover{background:rgba(79,209,255,.2)}
+.term canvas{display:block;width:100%;height:auto;aspect-ratio:640/300}
+.term-out{margin:0;padding:14px 16px;font-size:13px;line-height:1.6;color:#c9d1dd;min-height:200px;overflow-x:auto;white-space:pre}
+.term-out b{color:#fff;font-weight:600}
+.term-out em{font-style:normal;color:var(--cyan)}
+.term-out u{text-decoration:none;color:var(--amber)}
+.term-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.term-foot .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 5px 0 12px;vertical-align:-1px}
+.sys-body{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
+.sys-body h3{font:700 22px var(--display);letter-spacing:-.02em;margin-bottom:8px}
+.sys-body p{color:var(--muted);font-size:15.5px;margin-bottom:16px}
+.sys-body .chips{margin-bottom:18px}
+.src{margin-top:auto;align-self:flex-start;font:600 14px var(--body);color:var(--cyan);text-decoration:none;border-bottom:1px solid rgba(79,209,255,.4);padding-bottom:2px}
+.src:hover{border-bottom-color:var(--cyan)}
+.stack-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+@media (max-width:1240px){
+  .hero::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(6,7,9,.55) 45%,rgba(6,7,9,.35) 100%)}
+  .layer-legend{display:none}
+  #stage{opacity:.45}
+  .hero-copy{max-width:640px}
+}
 @media (max-width:1000px){
   .sec-head,.about{grid-template-columns:minmax(0,1fr);gap:20px}
   .proj{grid-template-columns:minmax(0,1fr);gap:36px;margin-bottom:96px}
   .proj.flip .shot-wrap{order:0}
   .principles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stack-card.wide{grid-column:span 2}
-  .hero::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(6,7,9,.55) 45%,rgba(6,7,9,.35) 100%)}
-  .layer-legend{display:none}
-  #stage{opacity:.5}
-  .hero-copy{max-width:640px}
 }
 @media (max-width:720px){
   .wrap,.nav .bar{padding:0 18px}
@@ -216,7 +243,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .metric:nth-child(2){border-right:0}
   .metric:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .sec{padding:84px 0}
-  .principles,.stack-grid{grid-template-columns:minmax(0,1fr)}
+  .principles,.stack-grid,.sys-grid{grid-template-columns:minmax(0,1fr)}
+  .term-out{font-size:12px}
   .stack-card.wide{grid-column:auto}
   .contact{padding:52px 24px;border-radius:20px}
   .scroll-hint{display:none}
@@ -236,7 +264,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <a href="#top" class="brand" aria-label="Alyan Riaz, back to top"><i>A</i>Alyan Riaz</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
     <ul id="menu">
-      <li><a href="#work">Work</a></li>
+      <li><a href="#work">Web</a></li>
+      <li><a href="#systems">Systems</a></li>
       <li><a href="#approach">Approach</a></li>
       <li><a href="#stack">Stack</a></li>
       <li><a href="#about">About</a></li>
@@ -251,12 +280,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <div class="hero-copy">
       <span class="status"><b></b>Available for software engineering roles and collaborations</span>
-      <h1><span class="grad">I engineer software</span> from the database to the pixel.</h1>
-      <p class="lede">I'm Alyan, a <strong>software developer</strong> and Computer Science undergraduate at FAST-NUCES. I architect <strong>React interfaces, Express APIs and PostgreSQL data models</strong>, secure them, test them, and ship them live.</p>
+      <h1><span class="grad">I engineer software,</span> from assembly to the browser.</h1>
+      <p class="lede">I'm Alyan, a <strong>software engineer</strong> and Computer Science undergraduate at FAST-NUCES. I build <strong>full-stack web platforms</strong> with React, Node.js and PostgreSQL, and <strong>systems and algorithmic software</strong> in C++, Python and x86 Assembly, designed, tested and shipped.</p>
       <div class="cta">
         <a class="btn primary" href="#work">Explore my work</a>
-        <a class="btn ghost" href="#contact">Get in touch</a>
-      </div>
+        <a class="btn ghost" href="#systems">Systems projects</a>
+        </div>
       <div class="socials">
         <a href="https://github.com/MalikAlyan" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a>
         <a href="https://www.linkedin.com/in/alyan-riaz-35874b390/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2Zm1.8 13.1H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg>LinkedIn</a>
@@ -266,26 +295,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
   <div class="layer-legend" aria-hidden="true">
     <span style="--c:#4fd1ff">Interface · React</span>
-    <span style="--c:#a78bfa">API · Express</span>
-    <span style="--c:#ffb547">Auth · JWT</span>
+    <span style="--c:#a78bfa">Services · Node.js</span>
+    <span style="--c:#ffb547">Logic · C++ · Python</span>
     <span style="--c:#3ee0b0">Data · PostgreSQL</span>
+    <span style="--c:#ff7a90">Systems · x86 Assembly</span>
   </div>
   <div class="scroll-hint" aria-hidden="true">scroll<i></i></div>
 </section>
 
 <div class="metrics">
   <div class="wrap">
-    <div class="metric"><b><em>4</em></b><span>applications deployed to production</span></div>
+    <div class="metric"><b><em>8</em></b><span>engineered projects, 4 deployed live</span></div>
+    <div class="metric"><b>5</b><span>languages, from x86 Assembly to JavaScript</span></div>
+    <div class="metric"><b>4,300+</b><span>lines of hand-written 8086 Assembly</span></div>
     <div class="metric"><b>35</b><span>REST endpoints in my largest API</span></div>
-    <div class="metric"><b>18</b><span>integration tests running in CI</span></div>
-    <div class="metric"><b>11</b><span>table relational schema I designed</span></div>
   </div>
 </div>
 
 <section class="sec" id="work">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><span class="eyebrow">// selected work</span><h2>Products I've designed, built and shipped.</h2></div>
+      <div><span class="eyebrow">// full-stack web platforms</span><h2>Products I've designed, built and shipped.</h2></div>
       <p>Each one is a complete system: a real data model, authenticated APIs, role-based permissions and a deployed interface you can use right now.</p>
     </div>
 
@@ -387,17 +417,109 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </section>
 
+
+<section class="sec" id="systems" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">// software &amp; systems engineering</span><h2>Below the browser: algorithms, OOP and bare metal.</h2></div>
+      <p>The computer science underneath the web: search algorithms, constraint solving, object-oriented architecture in C++ and programs written directly against the 8086 processor.</p>
+    </div>
+    <div class="sys-grid reveal">
+
+      <article class="sys" data-tilt-card>
+        <div class="term">
+          <div class="term-bar"><i></i><i></i><i></i><span>astar.visualize()</span><button class="term-btn" id="astar-run" type="button">Run again</button></div>
+          <canvas id="astar" width="640" height="300" aria-label="Animated A star search exploring a random maze and drawing the shortest path"></canvas>
+          <div class="term-foot mono"><span id="astar-stats">nodes visited: 0 · path cost: 0</span><span class="legend"><i style="background:#1f6f8b"></i>explored<i style="background:#ffb547"></i>path</span></div>
+        </div>
+        <div class="sys-body">
+          <h3>AI Dynamic Pathfinding Agent</h3>
+          <p>Interactive visualizer comparing A* and Greedy Best-First Search with Manhattan and Euclidean heuristics. Obstacles spawn at runtime and the agent replans, with live metrics for nodes visited, path cost and time.</p>
+          <div class="chips"><span>Python</span><span>pygame</span><span>A*</span><span>Greedy BFS</span><span>Heuristics</span></div>
+          <a class="src" href="https://github.com/MalikAlyan/AI-Dynamic-Pathfinding-Agent" target="_blank" rel="noopener">View source</a>
+        </div>
+      </article>
+
+      <article class="sys" data-tilt-card>
+        <div class="term">
+          <div class="term-bar"><i></i><i></i><i></i><span>python solver.py</span></div>
+<pre class="term-out mono">  <b>VERY HARD BOARD</b>
+ +-------+-------+-------+
+A| <em>8 2 6</em> | 1 5 7 | 4 9 3 |
+B| 9 4 3 | <em>6 8 2</em> | 1 7 5 |
+C| 1 7 5 | 3 9 4 | <em>2 8 6</em> |
+ +-------+-------+-------+
+D| 2 6 8 | 4 1 5 | 9 3 7 |
+ +-------+-------+-------+
+  <u>backtrack calls   :</u> 10
+  <u>failures          :</u> 0
+  <u>solve time        :</u> 11.95 ms</pre>
+        </div>
+        <div class="sys-body">
+          <h3>Sudoku CSP Solver</h3>
+          <p>Models Sudoku as a constraint satisfaction problem and solves it with AC-3 arc consistency, the MRV heuristic and forward-checking backtracking. Even the hardest included puzzle needs only 10 backtracking calls.</p>
+          <div class="chips"><span>Python</span><span>CSP</span><span>AC-3</span><span>MRV</span><span>Backtracking</span></div>
+          <a class="src" href="https://github.com/MalikAlyan/Sudoku-CSP-Solver" target="_blank" rel="noopener">View source</a>
+        </div>
+      </article>
+
+      <article class="sys" data-tilt-card>
+        <div class="term">
+          <div class="term-bar"><i></i><i></i><i></i><span>stronghold.exe</span></div>
+<pre class="term-out mono">  <b>STRONGHOLD :: KINGDOM CONTROL</b>
+  1.2  Build a kingdom
+  1.3  Arrange election for king
+  1.7  Manage resources
+  1.8  Control army
+  1.9  Manage bank system
+  1.10 Handle economy
+  <u>event &gt;</u> A plague has spread! Population decreases.
+  <u>save  &gt;</u> kingdom state written to save.txt</pre>
+        </div>
+        <div class="sys-body">
+          <h3>Stronghold Kingdom Simulation</h3>
+          <p>A multi-system strategy simulation in C++ with 11 modules for population, economy, army, banking, markets and elections. Built with composition, virtual functions, dynamic memory, exception handling and file persistence.</p>
+          <div class="chips"><span>C++</span><span>OOP</span><span>Polymorphism</span><span>Dynamic memory</span><span>File I/O</span></div>
+          <a class="src" href="https://github.com/MalikAlyan/stronghold-kingdom-sim" target="_blank" rel="noopener">View source</a>
+        </div>
+      </article>
+
+      <article class="sys" data-tilt-card>
+        <div class="term">
+          <div class="term-bar"><i></i><i></i><i></i><span>dosbox › project.com</span></div>
+<pre class="term-out mono">  <b>Set A  =</b> {1, 3, 5, 7}
+  <b>Set B  =</b> {3, 4, 7}
+  <u>union  =</u> {1, 3, 4, 5, 7}
+  <u>inter  =</u> {3, 7}
+  <u>diff   =</u> {1, 5}
+  <u>symdif =</u> {1, 4, 5}
+  <u>subset =</u> FALSE
+  <em>; sorted, binary search, power set,</em>
+  <em>; cartesian product, De Morgan's laws</em></pre>
+        </div>
+        <div class="sys-body">
+          <h3>8086 Discrete Structures Analyzer</h3>
+          <p>Over 4,300 lines of 16-bit x86 Assembly implementing set theory on integer, character and string sets, with sorting, binary search, power sets and Cartesian products, all through registers and manual memory addressing.</p>
+          <div class="chips"><span>x86 Assembly</span><span>NASM</span><span>8086</span><span>Memory addressing</span><span>DOSBox</span></div>
+          <a class="src" href="https://github.com/MalikAlyan/8086-Discrete-Structures-Analyzer" target="_blank" rel="noopener">View source</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="approach" style="padding-top:20px">
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="eyebrow">// engineering approach</span><h2>How I build software.</h2></div>
-      <p>Good software isn't just a nice screen. These are the habits behind every project on this page.</p>
+      <p>Whether it runs in a browser or a terminal, these are the engineering habits behind every project on this page.</p>
     </div>
     <div class="principles reveal">
       <div class="principle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
-        <h3>Data model first</h3>
-        <p>I design schemas and relationships before screens, so features rest on solid foundations and queries stay fast.</p>
+        <h3>Architecture first</h3>
+        <p>I design schemas, classes and module boundaries before screens, so features rest on solid foundations.</p>
       </div>
       <div class="principle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -406,13 +528,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
       <div class="principle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg>
-        <h3>Tested and automated</h3>
-        <p>Integration tests exercise real API flows, and <code>GitHub Actions</code> runs them on every push.</p>
+        <h3>Tested and shipped</h3>
+        <p>Integration tests run in <code>GitHub Actions</code> on every push, and every web project is deployed live with demo access.</p>
       </div>
       <div class="principle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c4-1 6-4 7-8l4-4a2.8 2.8 0 0 1 4 4l-4 4c-4 1-7 3-8 7"/><path d="M5 19l-2 2M9 9 6 8l-3 3 3 1M15 15l1 3-3 3-1-3"/></svg>
-        <h3>Shipped, not just coded</h3>
-        <p>Every project is deployed and usable, with demo accounts, so you can judge the result instead of reading about it.</p>
+        <h3>Algorithms with intent</h3>
+        <p>I pick data structures and heuristics deliberately and measure the result, like cutting a Sudoku search to <code>10</code> calls with AC-3 and MRV.</p>
       </div>
     </div>
   </div>
@@ -422,19 +544,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="eyebrow">// technical stack</span><h2>Tools I build with.</h2></div>
-      <p>Grouped by layer, the same way a request travels through every application I build.</p>
+      <p>From interface to instruction set: the languages, frameworks and fundamentals I work with.</p>
     </div>
     <div class="stack-grid reveal">
       <div class="stack-card" data-tilt-card style="--c:#4fd1ff"><h3><i></i>Frontend</h3><p>Responsive, accessible interfaces</p>
-        <div class="chips"><span>React 18</span><span>JavaScript ES6+</span><span>TanStack Query</span><span>React Router</span><span>Tailwind CSS</span><span>HTML5</span><span>CSS3</span><span>Vite</span></div></div>
+        <div class="chips"><span>React 18</span><span>JavaScript ES6+</span><span>TanStack Query</span><span>React Router</span><span>Tailwind CSS</span><span>HTML5</span><span>CSS3</span><span>Three.js</span></div></div>
       <div class="stack-card" data-tilt-card style="--c:#a78bfa"><h3><i></i>Backend</h3><p>APIs, business logic and security</p>
         <div class="chips"><span>Node.js</span><span>Express</span><span>REST API design</span><span>JWT</span><span>bcrypt</span><span>Zod</span><span>Middleware</span></div></div>
       <div class="stack-card" data-tilt-card style="--c:#3ee0b0"><h3><i></i>Data</h3><p>Relational and document databases</p>
         <div class="chips"><span>PostgreSQL</span><span>SQL</span><span>MongoDB</span><span>MySQL</span><span>SQLite</span><span>Schema design</span></div></div>
-      <div class="stack-card wide" data-tilt-card style="--c:#ffb547"><h3><i></i>Quality and delivery</h3><p>How code gets tested, reviewed and shipped</p>
-        <div class="chips"><span>Vitest</span><span>Supertest</span><span>GitHub Actions CI</span><span>Git and GitHub</span><span>Vercel</span><span>Postman</span><span>Linux</span><span>VS Code</span></div></div>
-      <div class="stack-card" data-tilt-card style="--c:#ff7a90"><h3><i></i>Languages</h3><p>Beyond the web stack</p>
-        <div class="chips"><span>JavaScript</span><span>C++</span><span>Python</span><span>Java</span><span>C</span><span>SQL</span></div></div>
+      <div class="stack-card" data-tilt-card style="--c:#ff7a90"><h3><i></i>Systems and languages</h3><p>Software beyond the web stack</p>
+        <div class="chips"><span>C++</span><span>Python</span><span>x86 Assembly (NASM)</span><span>C</span><span>Java</span><span>JavaScript</span></div></div>
+      <div class="stack-card" data-tilt-card style="--c:#ffb547"><h3><i></i>Computer science</h3><p>The foundations I build on</p>
+        <div class="chips"><span>Data structures</span><span>Algorithms</span><span>OOP</span><span>Search and CSP</span><span>Operating systems</span><span>UML design</span></div></div>
+      <div class="stack-card" data-tilt-card style="--c:#8fe6ff"><h3><i></i>Quality and delivery</h3><p>How code is tested and shipped</p>
+        <div class="chips"><span>Vitest</span><span>Supertest</span><span>GitHub Actions</span><span>Git</span><span>Vercel</span><span>Postman</span><span>Linux</span></div></div>
     </div>
   </div>
 </section>
@@ -445,7 +569,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <span class="eyebrow">// about</span>
       <h2 style="margin-bottom:28px">Developer by craft, computer scientist by training.</h2>
       <p class="big">I care about the parts of software users never see but always feel: <em>who is allowed to do what, whether data survives a restart, and whether the system behaves the same on the thousandth request as on the first.</em></p>
-      <p>I'm a Computer Science undergraduate at FAST-NUCES, based in Multan, Pakistan. My foundation is in data structures, object-oriented design, databases and operating systems, and I apply it to building complete applications, from relational schema to deployed interface.</p>
+      <p>I'm a Computer Science undergraduate at FAST-NUCES, based in Multan, Pakistan. My foundation is in data structures, algorithms, object-oriented design, databases and operating systems, and I apply it everywhere from 16-bit Assembly and C++ simulations to production web platforms.</p>
       <p>I'm looking for a team where I can contribute to real products, learn from experienced engineers and grow into a strong software engineer.</p>
     </div>
     <div class="reveal">
@@ -485,7 +609,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </section>
 </main>
 
-<footer><div class="wrap"><span>© <span id="yr">2026</span> Alyan Riaz</span><span>Designed and engineered by Alyan Riaz · WebGL with Three.js</span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Alyan Riaz</span><span>Designed and engineered by Alyan Riaz · WebGL hero built with Three.js</span></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script defer>
@@ -520,7 +644,7 @@ window.addEventListener('DOMContentLoaded', function () {
   // ---------- reveals ----------
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.15 });
+  }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
   document.querySelectorAll('.reveal').forEach(function (el) { REDUCE ? el.classList.add('in') : io.observe(el); });
 
   // ---------- 3D tilt: screenshots straighten as they reach the centre ----------
@@ -552,6 +676,71 @@ window.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+
+  // ---------- live A* demo for the pathfinding card ----------
+  (function () {
+    var cv = document.getElementById('astar'); if (!cv) return;
+    var ctx = cv.getContext('2d'), COLS = 32, ROWS = 15, CW = cv.width / COLS, CH = cv.height / ROWS;
+    var stats = document.getElementById('astar-stats'), timer = null, running = false;
+    function build() {
+      var g = [];
+      for (var y = 0; y < ROWS; y++) { g.push([]); for (var x = 0; x < COLS; x++) g[y].push(Math.random() < 0.28 ? 1 : 0); }
+      g[1][1] = 0; g[ROWS - 2][COLS - 2] = 0; return g;
+    }
+    function draw(g, open, closed, path, start, goal) {
+      ctx.fillStyle = '#07090c'; ctx.fillRect(0, 0, cv.width, cv.height);
+      for (var y = 0; y < ROWS; y++) for (var x = 0; x < COLS; x++) {
+        var k = y * COLS + x, c = null;
+        if (g[y][x]) c = '#1a2029'; else if (path[k]) c = '#ffb547'; else if (closed[k]) c = '#1f6f8b'; else if (open[k]) c = '#123a4a';
+        if (c) { ctx.fillStyle = c; ctx.fillRect(x * CW + 1, y * CH + 1, CW - 2, CH - 2); }
+      }
+      [[start, '#3ee0b0'], [goal, '#ff7a90']].forEach(function (p) { ctx.fillStyle = p[1]; ctx.fillRect(p[0][0] * CW + 1, p[0][1] * CH + 1, CW - 2, CH - 2); });
+    }
+    function run() {
+      if (timer) clearInterval(timer);
+      var g, start = [1, 1], goal = [COLS - 2, ROWS - 2], found = false;
+      for (var tries = 0; tries < 30 && !found; tries++) { g = build(); found = solvable(g, start, goal); }
+      var key = function (x, y) { return y * COLS + x; };
+      var h = function (x, y) { return Math.abs(x - goal[0]) + Math.abs(y - goal[1]); };
+      var open = {}, closed = {}, path = {}, gs = {}, came = {}, heap = [[h(1, 1), 0, 1, 1]], visited = 0;
+      gs[key(1, 1)] = 0; open[key(1, 1)] = 1;
+      timer = setInterval(function () {
+        for (var step = 0; step < 3; step++) {
+          if (!heap.length) { clearInterval(timer); return; }
+          heap.sort(function (a, b) { return a[0] - b[0] || b[1] - a[1]; });
+          var cur = heap.shift(), x = cur[2], y = cur[3], k = key(x, y);
+          if (closed[k]) continue;
+          closed[k] = 1; delete open[k]; visited++;
+          if (x === goal[0] && y === goal[1]) {
+            var c = k, cost = 0; while (c !== undefined) { path[c] = 1; c = came[c]; cost++; }
+            draw(g, open, closed, path, start, goal);
+            stats.textContent = 'nodes visited: ' + visited + ' · path cost: ' + (cost - 1);
+            clearInterval(timer); timer = setTimeout(run, 4500); return;
+          }
+          [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+            var nx = x + d[0], ny = y + d[1];
+            if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS || g[ny][nx]) return;
+            var nk = key(nx, ny), ng = gs[k] + 1;
+            if (gs[nk] === undefined || ng < gs[nk]) { gs[nk] = ng; came[nk] = k; open[nk] = 1; heap.push([ng + h(nx, ny), ng, nx, ny]); }
+          });
+        }
+        draw(g, open, closed, path, start, goal);
+        stats.textContent = 'nodes visited: ' + visited + ' · searching…';
+      }, 30);
+    }
+    function solvable(g, s, t) {
+      var seen = {}, q = [s]; seen[s[1] * COLS + s[0]] = 1;
+      while (q.length) { var p = q.shift(); if (p[0] === t[0] && p[1] === t[1]) return true;
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var nx = p[0] + d[0], ny = p[1] + d[1], k = ny * COLS + nx;
+          if (nx >= 0 && ny >= 0 && nx < COLS && ny < ROWS && !g[ny][nx] && !seen[k]) { seen[k] = 1; q.push([nx, ny]); } }); }
+      return false;
+    }
+    document.getElementById('astar-run').addEventListener('click', run);
+    var started = false;
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting && !started) { started = true; run(); } }, { threshold: 0.3 }).observe(cv);
+    if (REDUCE) { var g0 = build(); draw(g0, {}, {}, {}, [1, 1], [COLS - 2, ROWS - 2]); }
+  })();
+
   // ---------- WebGL hero: the application stack ----------
   var stage = document.getElementById('stage');
   if (!window.THREE || !stage) return;
@@ -573,10 +762,11 @@ window.addEventListener('DOMContentLoaded', function () {
 
   var root = new THREE.Group(); scene.add(root);
   var LAYERS = [
-    { name: 'Data', sub: 'PostgreSQL · schema · SQL', color: 0x3ee0b0, hex: '#3ee0b0' },
-    { name: 'Auth', sub: 'JWT · bcrypt · roles', color: 0xffb547, hex: '#ffb547' },
-    { name: 'API', sub: 'Express · REST · Zod', color: 0xa78bfa, hex: '#a78bfa' },
-    { name: 'Interface', sub: 'React · TanStack Query', color: 0x4fd1ff, hex: '#4fd1ff' },
+    { name: 'Systems', sub: 'x86 Assembly · memory · OS', color: 0xff7a90, hex: '#ff7a90' },
+    { name: 'Data', sub: 'PostgreSQL · SQL · schema', color: 0x3ee0b0, hex: '#3ee0b0' },
+    { name: 'Logic', sub: 'C++ · Python · algorithms', color: 0xffb547, hex: '#ffb547' },
+    { name: 'Services', sub: 'Node.js · Express · REST', color: 0xa78bfa, hex: '#a78bfa' },
+    { name: 'Interface', sub: 'React · Three.js', color: 0x4fd1ff, hex: '#4fd1ff' },
   ];
   var W = 3.6, D = 2.5, H = 0.16;
 
@@ -652,13 +842,13 @@ window.addEventListener('DOMContentLoaded', function () {
   var mouse = { x: 0, y: 0 }, smooth = { x: 0, y: 0 };
   if (FINE) addEventListener('pointermove', function (e) { mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5; }, { passive: true });
 
-  var isDesktop = true;
+  var isDesktop = true, isTablet = false;
   function resize() {
     var w = stage.clientWidth, h = stage.clientHeight;
-    isDesktop = w > 1000;
+    isDesktop = w > 1240; isTablet = !isDesktop && w > 720;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.fov = isDesktop ? 34 : 42;
+    camera.fov = isDesktop ? 34 : isTablet ? 38 : 42;
     camera.updateProjectionMatrix();
   }
   addEventListener('resize', resize); resize();
@@ -673,13 +863,13 @@ window.addEventListener('DOMContentLoaded', function () {
     var s = clamp(scrollY / heroH, 0, 1); // 0 at top, 1 when hero has scrolled away
 
     // Layers separate as you scroll, like an exploded engineering drawing.
-    var gap = 0.62 + s * 0.9 + Math.sin(t * 0.8) * 0.03;
+    var gap = 0.5 + s * 0.75 + Math.sin(t * 0.8) * 0.03;
     slabs.forEach(function (sl) {
-      var y = (sl.i - 1.5) * gap;
+      var y = (sl.i - 2) * gap;
       sl.group.position.y = y + Math.sin(t * 1.1 + sl.i) * 0.04;
       sl.mat.emissiveIntensity = 0.05 + (Math.sin(t * 2 + sl.i * 1.4) + 1) * 0.04;
     });
-    var span = 1.5 * gap + 0.3;
+    var span = 2 * gap + 0.3;
     conduitLines.forEach(function (l) { l.scale.y = span / 2; });
 
     packets.forEach(function (p) {
@@ -695,8 +885,8 @@ window.addEventListener('DOMContentLoaded', function () {
     smooth.x += (mouse.x - smooth.x) * 0.05; smooth.y += (mouse.y - smooth.y) * 0.05;
     root.rotation.y = -0.6 + (REDUCE ? 0 : Math.sin(t * 0.25) * 0.25) + smooth.x * 0.5 + s * 1.2;
     root.rotation.x = smooth.y * 0.15;
-    root.position.x = isDesktop ? 3.1 : 0;
-    root.position.y = isDesktop ? 0.1 : 2.3;
+    root.position.x = isDesktop ? 3.5 : isTablet ? 2.6 : 0;
+    root.position.y = isDesktop ? 0.1 : isTablet ? -0.9 : 2.3;
     stars.rotation.y = t * 0.015;
 
     camera.position.set(isDesktop ? 2.2 : 0, 3.4 - s * 1.2, isDesktop ? 10.5 : 13);
